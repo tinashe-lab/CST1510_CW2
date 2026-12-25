@@ -1,45 +1,41 @@
-# Week 12: AI assistant and finish
+# COVID-19 Data
 
-**This week your project gains:** an Ask AI page (Groq or ChatGPT) that answers questions about your data, a README, and (optional) automatic tests.
+A Streamlit app where you log in, browse and edit COVID-19 data for countries, see it on a dashboard, and ask an AI questions about it. It's for anyone who wants a quick way to explore the numbers.
+
+**Data:** https://disease.sh/v3/covid-19/countries
+
+## Run it
 
 ```
-CST1510_CW2/
-  app_model/ai.py             (new)
-  pages/4_Ask_AI.py           (new)
-  requirements.txt            (new)
-  README.md                   (new)
-  tests/test_project.py       (new, optional)
-  .streamlit/secrets.toml     (private, never uploaded)
+python -m pip install -r requirements.txt
+python fetch_data.py
+python load_data.py
+streamlit run main.py
 ```
 
----
+To use the Ask AI page, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and put your Groq key in quotes:
 
-## Workshop
+```
+AI_API_KEY = "your-key-here"
+```
 
-| Do |
-|---|
-| **Demo:** ask the Ask AI page a question about the earthquake data; then run `python -m pytest` |
-| Topic: `01 - API Keys, Reviewed/` (keeping a key out of code) |
-| Topic: `02 - Calling the ChatGPT API/` (messages, roles, history, Groq, a Streamlit chat page) |
-| Topic: `03 - Testing Your App/` (optional: pytest, `tmp_path`, fakes instead of the network) |
-| Topic: `04 - Deploying/` (optional: putting it online) |
+Never upload that file. It's gitignored.
 
-## Lab
+## What is in it
 
-Everything is in `LAB/W12_Lab.ipynb`.
-
-| Part | |
+| File | Job |
 |---|---|
-| Steps 1 to 3 | key, first call, conversation history |
-| Step 4 | `app_model/ai.py` |
-| Step 5 | the chat page |
-| Step 6 | tests (optional) |
-| Step 7 | README, final walk-through, commit |
+| `fetch_data.py` | gets the data from the API and saves `DATA/raw.csv` |
+| `load_data.py` | copies it into the database |
+| `main.py`, `pages/` | the Streamlit app |
+| `app_model/` | the code: database, users, data, login state, AI |
+| `tests/` | pytest tests (run `python -m pytest`) |
 
-## Folder
+## If Ask AI doesn't work
 
-| | |
+| You see | Fix |
 |---|---|
-| `DEMO/project/` | the instructor's finished example (earthquakes) |
-| `LAB/` | the step-by-step notebook |
-| `0x - topic folders` | walkthrough + examples |
+| "This page needs an API key" | add your key to `.streamlit/secrets.toml` in quotes, then restart |
+| `404 ... model does not exist` | change the model name in `app_model/ai.py` to a current one |
+| `401 Incorrect API key` | make a new key at console.groq.com/keys |
+| `no such table: records` | run `python load_data.py` |
