@@ -1,9 +1,3 @@
-"""
-main.py - Week 11: the home page. Register and log in here.
-
-Run it:  streamlit run main.py
-"""
-
 import streamlit as st
 
 from app_model.db import connect_database
